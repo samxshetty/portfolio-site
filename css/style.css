@@ -210,7 +210,11 @@ nav{
   transition: background .25s ease;
 }
 .skill-card:hover{ background:var(--panel-2); }
-.skill-name{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:17px; margin-bottom:16px; }
+.skill-icon{
+  width:32px; height:32px; margin-bottom:14px; display:block;
+  opacity:0.85; transition: transform .3s ease, opacity .3s ease;
+}
+.skill-card:hover .skill-icon{ transform: translateY(-4px) scale(1.08); opacity:1; }.skill-name{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:17px; margin-bottom:16px; }
 .meter{ height:3px; background:rgba(140,150,170,0.15); position:relative; overflow:hidden; }
 .meter i{
   position:absolute; left:0; top:0; bottom:0; background:var(--blue); display:block;
