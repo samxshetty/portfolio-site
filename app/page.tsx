@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import Menu from "@/components/Menu";
+import ProjectImage from "@/components/ProjectImage";
 import ProjectLinks from "@/components/ProjectLinks";
 import Spotlight from "@/components/Spotlight";
 import ViewAll from "@/components/ViewAll";
@@ -75,10 +75,10 @@ export default function Home() {
             <h2>Projects</h2>
             {projects.filter((p) => p.onHome).map((p) => (
               <article className="feature reveal" key={p.title}>
-                <Link className="shot" href="/projects" tabIndex={-1} aria-hidden="true">
+                <ProjectImage className="shot" project={p}>
                   <Image src={p.image!} alt="" width={1440} height={900}
                     sizes="(max-width: 960px) 94vw, 56vw" />
-                </Link>
+                </ProjectImage>
                 <div className="proj-head">
                   <h3>{p.title}</h3>
                   {p.badge && <p className="badge">{p.badge}</p>}

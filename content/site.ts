@@ -50,10 +50,19 @@ export type Project = {
   details: string[]; // extra points, shown on the projects page
   stack: string[];
   image?: string; // 1440 x 900
+  imageAlt?: string; // describes the image; without it, "<title> home screen"
   badge?: string;
   onHome?: boolean; // also show on the home page
+  post?: string; // LinkedIn post, opened by the image when there is no live site
   links: { label: string; href: string }[];
 };
+
+// Where a project's image goes: the live site, else the LinkedIn post, else the first link.
+export function projectUrl({ links, post }: Project) {
+  const site = links.find((l) => l.label === "Visit site");
+  if (site) return site;
+  return post ? { label: "LinkedIn post", href: post } : links[0];
+}
 
 // In the order they appear on the projects page.
 export const projects: Project[] = [
@@ -69,6 +78,7 @@ export const projects: Project[] = [
     ],
     stack: ["React", "Node.js", "Express", "PostgreSQL", "Prisma", "Apache"],
     image: "/images/projects/tumkur.webp",
+    post: "https://www.linkedin.com/feed/update/urn:li:activity:7486792027741847554/",
     links: [],
   },
   {
@@ -101,6 +111,7 @@ export const projects: Project[] = [
     ],
     stack: ["HTML", "CSS", "JavaScript", "Firebase", "Supabase", "Gemini API", "Google Cloud"],
     image: "/images/projects/placement-portal.webp",
+    post: "https://www.linkedin.com/feed/update/urn:li:activity:7400126333806313472/",
     links: [],
   },
   {
@@ -114,6 +125,9 @@ export const projects: Project[] = [
       "Shared terminal and session replay",
     ],
     stack: ["TypeScript", "Node.js", "WebSockets", "VS Code Extension API"],
+    image: "/images/projects/parallel.webp",
+    imageAlt: "The team presenting Parallel at HackXpo S05",
+    post: "https://www.linkedin.com/feed/update/urn:li:activity:7525242458910425088/",
     links: [{ label: "Code", href: "https://github.com/samxshetty/hackloop-parallel" }],
   },
   {
